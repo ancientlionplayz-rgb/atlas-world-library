@@ -1,0 +1,14 @@
+{
+  "name": "atlas-world-library",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild library.js --bundle --format=iife --minify --target=es2020 --legal-comments=inline --outfile=atlas.js"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

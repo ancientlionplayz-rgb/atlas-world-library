@@ -1,0 +1,67 @@
+# Meeting Vault
+
+Native Android meeting recorder, written in Java 17 with no third-party runtime dependencies. Requires Android 11 (API 30) or newer and a secure device screen lock. The app has a visible launcher, microphone indicator, and foreground recording notification. There is no stealth mode, accessibility key interception, or notification bypass.
+
+## Build and install
+
+Open this folder in Android Studio. Install Android SDK Platform 36.1 and Build Tools 36.0.0, and use the bundled JDK (17 or newer; the Gradle wrapper must also support your chosen JDK). Let Gradle sync, then run the app on a physical Android device. The app targets Android 16 (API 36).
+
+```powershell
+./gradlew.bat testDebugUnitTest lintDebug assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+On Windows with the default Android Studio installation, a terminal can be configured for this session with:
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+./gradlew.bat testDebugUnitTest lintDebug assembleDebug
+```
+
+Debug builds are for local evaluation. Configure your own private release signing key before distributing a release; no signing secret belongs in source control.
+
+## Use
+
+1. Set a device PIN, password, or pattern.
+2. Open Meeting Vault and grant microphone and notification permissions.
+3. Tap **Start recording**, or hold **volume down for ten seconds** while the Recorder screen is visible. The shortcut consumes volume-down events on this screen. Releasing the key or losing focus cancels the countdown. It does not work from other apps or the lock screen.
+4. After capture starts, the phone may be locked. Android's microphone indicator and the recording notification remain enabled. Stop from the app or notification.
+5. Open **Vault** and authenticate using the device screen lock or strong biometrics. Tap **Verify & play** and authenticate to unwrap that recording's key. Playback stops and the vault relocks when the app is backgrounded.
+
+### Starting from the home screen or another app
+
+In version 1.0.1, edit your phone's Quick Settings panel and add **Record meeting**. Tap this tile to open the Recorder screen and start recording after that activity is visible and focused. If the device is locked, Android requires an unlock first. Permission and device-screen-lock requirements still apply. The tile does not intercept volume keys globally or start an invisible microphone service. Adding the tile is a one-time manual step; panel layout and editing controls depend on your phone.
+
+The in-app volume shortcut now displays a countdown in the recorder status and keeps the screen awake during the hold. Release or loss of focus cancels the countdown. It tolerates receiving a repeat event first and starts a fresh countdown if a previous key release was lost. Neither case backdates the required ten seconds.
+
+Use recordings only with the consent or authorization required for your meeting. The app does not record calls or audio from other apps, and it does not establish legal admissibility.
+
+## Security design
+
+- The manifest contains no internet, external storage, accessibility service, or boot permissions. No analytics or cloud SDKs are included.
+- PCM16 mono microphone audio at 16 kHz is encrypted directly in bounded memory chunks with AES-256-GCM. Plaintext audio is never written to disk. Audio takes approximately 115 MB/hour; recording stops and saves at four hours or when storage runs low.
+- Each recording has a fresh random 256-bit content key. That key is wrapped with RSA-2048 OAEP using SHA-256 and MGF1-SHA1 for Android Keystore compatibility. The private wrapping key is non-exportable and requires strong biometrics or device-credential authentication, with a 30-second hardware-enforced authorization window. Hardware backing depends on the device.
+- Public-key wrapping permits recording without prompting for the private key. Private-key unwrapping is used only for authenticated playback; unwrapped keys are not cached across plays.
+- Every audio frame authenticates its recording header, position, length, and previous frame tag. A final authenticated seal detects truncation at frame boundaries. Playback verifies the entire file before output and authenticates each frame again while streaming.
+- Files are stored in app-private `noBackupFilesDir`. Cloud backup and device-transfer rules exclude app data. Screenshots and recent-app previews are blocked with `FLAG_SECURE`.
+- Dates, sizes, wrapped keys, and random recording identifiers are stored as header/filesystem metadata. They are not confidential against someone who has defeated Android's app sandbox. There is no user identity dataset, HTML rendering, or WebView; native text widgets render dynamic strings literally, so user content never enters an HTML/JavaScript execution context.
+- Java buffers containing PCM and content keys are wiped where practical. Managed runtimes and audio drivers can retain copies, so this is not a guarantee against a compromised OS, root access, or memory forensics.
+
+## Limits and recovery
+
+The device key is essential. Uninstalling the app, clearing app data, removing the secure screen lock, or losing the original key can permanently prevent playback. Encrypted exports are ciphertext copies requiring the original installation/device key; there is no import/recovery or portable decryption feature in this version. Exporting is not a recovery backup. The Android document picker chooses where to write an encrypted export; another selected document provider may sync that ciphertext according to its settings.
+
+If Android kills the process, microphone capture fails, power is lost, or storage cannot be written, the app preserves an unsealed `.partial` file. Such entries are identified as interrupted and are not played or silently promoted to completed recordings. This version does not recover partial recordings. A fully sealed file that failed the final rename may also remain marked interrupted. The service uses `START_NOT_STICKY` and never restarts recording on its own.
+
+Authenticated encryption detects changes to a saved container. It does not establish who spoke, provide a trusted timestamp, prevent a device owner from replacing or deleting recordings, or guarantee uninterrupted capture. Android privacy controls, calls, other microphone users, and manufacturer battery policies may interrupt recording. Validate capture and screen-lock behavior on each intended physical device before relying on it.
+
+## Layout and verification
+
+`domain` contains framework-free recording and shortcut models. `crypto` separates the portable authenticated file format from Android Keystore operations. `data` owns private storage; `recording` owns foreground capture; `playback` owns verification and audio output; `ui` owns native screens and authentication. `config/RecorderConfig.java` holds non-personal configuration.
+
+Unit tests cover container round trips, wrong keys, tampered headers/audio, frame reordering/removal, missing seals, truncated files, trailing data, hostile allocation lengths, and shortcut timing/cancellation. Robolectric tests simulate Android 11 and Android 16 navigation, key holds, early release, focus loss, backgrounding, screenshot protection, tile launch/lock behavior, and manifest restrictions. They do not exercise a physical microphone, manufacturer Quick Settings, or Android's actual Keystore/biometric hardware. Run Android lint and build checks with the command above.
+
+Before distribution, test on physical devices: permission denial/revocation, channel disabled, device credential and biometric unlock, ten-second holds and early release, Home/lock-screen capture, notification Stop, process kill, microphone privacy toggle, incoming call, low storage, corrupted files, encrypted export, app background during playback, and screen-lock removal. A successful compile and unit-test run do not replace these hardware checks.
+
+Platform references: [microphone foreground services](https://developer.android.com/develop/background-work/services/fgs/service-types#microphone), [background start restrictions](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start), [Android Keystore](https://developer.android.com/privacy-and-security/keystore), [BiometricPrompt](https://developer.android.com/reference/android/hardware/biometrics/BiometricPrompt.Builder), [Quick Settings tiles](https://developer.android.com/develop/ui/views/quicksettings-tiles), [key-event sequences](https://developer.android.com/reference/android/view/KeyEvent).

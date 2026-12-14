@@ -1,0 +1,54 @@
+# The Four of Us
+
+[Open the full trip](Friendship.html) · [Watch the silent walkthrough](Parallax.mp4) · [Open the shorter 3D edition](Friendship-3D-Short.html) · [Open the classic edition](Friendship-Classic.html)
+
+All four friends, the trip, the messages and the photos are fictional. The self-contained HTML files run offline. Anyone with a copy can read their contents.
+
+## Taking the trip
+
+Choose **Play story** to follow all 14 stops in about 1 minute 51 seconds. Pause and resume with the same control. Scrolling or selecting a photo pauses playback. The thin line along the top tracks your progress. The camera returns to the cover.
+
+| Stops | What happens |
+| --- | --- |
+| 1–2 | The four portraits open into an illustrated route. A paper plane crosses the clouds and a little bus follows the coastal road. |
+| 3–6 | Each friend gets a personal page with a story from the trip. Click a portrait for the photo viewer. |
+| 7–12 | Each pair has a photo and a caption. Drag sideways, tap a side print or use the arrows. Open the center print for the story. |
+| 13–14 | A fictional group chat on the bus home leads to the night sky. Choose any of the six photos or return to the start. |
+
+Use up and down to change stops. Left and right rotate the gallery or turn the viewer pages. Home and End jump to the cover and the night board. Escape closes the viewer. Reduced motion keeps each stop available and removes the animated transitions.
+
+The separate photo viewer contains four profiles and six paired memories. **Photos with** opens a pair. Either name on a pair page returns to that profile. The viewer also has its own play, pause and replay controls.
+
+## Local build and checks
+
+Run these commands in this folder. The build uses esbuild, Three.js and Playwright Core from the neighboring Skyline project. The checks run offline in Chrome. The walkthrough recorder uses FFmpeg.
+
+- Run `node build.mjs` to bundle the data from album.json, scripts, original illustrations, pictures, styles, fonts and content security policy into Friendship.html.
+- Run `node check.mjs --full` for the 14-stop tour, all ten viewer pages, playback, the twelve links from profiles to photos, mouse and touch controls, keyboard navigation, reduced motion and 14 screen sizes.
+- Run `node preview.mjs` for stills and `node record.mjs` for the 1440 × 900 walkthrough.
+
+## Artwork
+
+The built-in image generation tool produced [the four fictional boys](assets/boys.png) and [six pair photos](assets/pairs.png). The new album uses these two image sheets. The original sample pictures are excluded from the preview. All artwork is stored locally. The cloud layers come from the existing Open Sky artwork. The typography uses DM Sans and Caveat.
+
+### Portrait prompt
+
+Edit this specific square 2x2 photographic portrait sheet for a fictional friendship album. THE FOUR BEST FRIENDS ARE ALL BOYS. Keep the exact same full-bleed seamless 2x2 grid, identical square quadrants with no border, no dividing line and no text. Preserve both photos of the two boys on the left as closely as possible. Replace only the two people on the right with two new and very distinct, naturally smiling young Indian men, their friends. Four invented college-age male friends aged 20–22 on a trip to the Indian coast. All casual candid snapshots in rich and sunny natural light. Real faces, realistic film colours and grain. One person per square and nobody else.
+TOP LEFT: preserve original boy with dark curls, light stubble and open forest green overshirt on white tee by the beach. 
+TOP RIGHT: a new young Indian male with a warm brown face, short straight black hair in a tapered side part, big friendly grin and black round-rimmed prescription eyeglasses, casual sunny yellow loose-fitting crewneck T-shirt, laughing at the camera in the same sunlight and pink bougainvillea background. No sunglasses, no jewellery.
+BOTTOM LEFT: preserve original boy in red backwards baseball cap and loose pale blue T-shirt grinning and making the peace sign. 
+BOTTOM RIGHT: a new young Indian male with deeper brown skin, close-cropped neat buzz cut black hair, strong brows, neat full short beard and moustache, casual red-and-white horizontal striped roomy men's T-shirt, cheerful toothy smile facing camera, on the shore at sunset in the same location. No earrings or jewellery.
+Photographs of ONLY FOUR BOYS. No women, no additional faces or bystanders. Four separate distinct male friends, each one exactly once. Medium close-up with full hair, shoulders, and background visible in each. No tight face crops. No graphical elements, no words or dates.
+
+### Pair photo prompt
+
+Use the reference as the exact cast of four fictional college friends for a NEW photorealistic contact sheet of SIX different pair photos on a beach day in Goa. Output one SQUARE image with TWO COLUMNS AND THREE ROWS OF EQUAL-SIZED LANDSCAPE PHOTOS. Six horizontal 3:2 photos filling the entire canvas. The boundaries are exactly at half the canvas width, one-third and two-thirds of the height. The photos touch with zero gaps, NO frames, NO words, NO labels or numbers.
+Every photo contains exactly TWO boys from the reference, each pair is different. Close, playful platonic friends. Same faces and exact clothes as the reference. Only these four boys across the entire sheet. No one else, no bystanders in any picture. No solo shots. No girls. No group shots with three or four. Each boy appears in exactly three frames. Keep both heads comfortably inside each rectangle with room on all sides.
+Cast from reference: A is curly-haired stubbly guy wearing open dark GREEN shirt over white. B wears YELLOW shirt and black round eyeglasses, side-parted hair. C wears BLUE tee with backwards RED CAP. D is the short buzz cut and bearded guy with horizontal red and white STRIPED tee.
+TOP LEFT pair A and B only: GREEN and YELLOW GLASSES. Side by side laughing in the back of a yellow-roofed Indian auto rickshaw, taking a selfie.
+TOP RIGHT pair C and D only: BLUE RED CAP and STRIPES BEARD. The boys are laughing over a plate of spicy noodles at an outdoor table by a turquoise beach shack wall.
+MIDDLE LEFT pair A and C only: GREEN and BLUE RED CAP. Playing about at the edge of the ocean on a sunny beach. Both laughing with the surf splashing behind them.
+MIDDLE RIGHT pair B and D only: YELLOW GLASSES and STRIPES BEARD. Standing by palm trees each holding a fresh green coconut with a straw, grinning at each other.
+BOTTOM LEFT pair B and C only: YELLOW GLASSES and BLUE RED CAP. Sitting together on old stone steps with flowers behind them, one looking at the other laughing.
+BOTTOM RIGHT pair D and A only: STRIPES BEARD and GREEN. A joyful two-person selfie at the beach with a glowing pink sunset over the sea in the background.
+Keep each duo exact. Six different candid travel frames in a strict 2 column by 3 row square sheet, like a friend's compact camera. Realistic natural anatomy, vivid warm natural colours, subtle fine analog film grain, happy energy.

@@ -9,3 +9,8 @@ Explore an interactive globe, open one of five collections or search the full li
 Serve this directory with a static HTTP server. The compiled browser bundle is included. After editing the JavaScript, run `npm install` and `npm run build`. Catalog titles, notes, file sizes and SHA-256 hashes live in `catalog.json`. File previews run in an isolated frame or a native media player.
 
 See [art credits](art/credits.txt) for imagery, fonts and software notices. Media rights remain with their respective owners.
+## Direct website links
+
+[All standalone addresses](website-links.txt) open one website at a time. The website share button copies the corresponding address. The immediate birthday editions and countdowns have different URLs.
+
+The direct entry pages load only their own pinned file. They verify its SHA-256 digest, then render it in a sandboxed full-screen frame. The opening titles use locally served Instrument Serif and Manrope. Licenses are included in the fonts directory.

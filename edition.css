@@ -1,0 +1,25 @@
+@font-face{font-family:Instrument;src:url("fonts/instrument.woff2") format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:Manrope;src:url("fonts/manrope.woff2") format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--back);color:white}
+body{font:540 16px/1.5 Manrope,system-ui,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:none}
+#opening,#problem{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;text-align:center;padding:4vw;background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--ink) 9%,transparent),transparent 57%),var(--back)}
+[hidden]{display:none!important}
+h1{font:italic 400 clamp(44px, min(10.7vw,14svh),115px)/1.14 Instrument,Georgia,serif;letter-spacing:-.036em;margin:.16em 0 .45em;animation:lift .65s both cubic-bezier(.2,.8,.2,1)}
+svg{width:clamp(70px,10vw,116px);height:auto;fill:var(--ink);overflow:visible}
+.orbit{stroke:var(--ink);stroke-width:1;animation:rotate 12s linear infinite}
+.orbit ellipse{fill:none;opacity:.51}
+svg path{animation:pulse 1.9s ease-in-out infinite alternate;filter:drop-shadow(0 0 11px var(--ink))}
+.bar{width:clamp(140px,24vw,260px);height:2px;border-radius:4px;background:#ffffff26;overflow:hidden}
+i{display:block;width:100%;height:100%;transform:scaleX(var(--fraction,.02));transform-origin:left;background:var(--ink);transition:transform .22s}
+#percent{font-size:13px;color:var(--ink);letter-spacing:.09em;font-variant-numeric:tabular-nums;min-height:1.5em}
+button{font:inherit;border:none;border-radius:36px;background:var(--ink);color:var(--back);padding:12px 24px;cursor:pointer}
+.on #opening{pointer-events:none;animation:unveil .7s cubic-bezier(.27,.63,.29,1) forwards}
+.on #glint{pointer-events:none;position:fixed;top:0;left:0;height:2px;width:26vw;background:linear-gradient(90deg,transparent,var(--ink),white,transparent);z-index:2;animation:glide 1.3s .03s both ease-in-out}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes pulse{from{opacity:.68;transform:scale(.76)}to{opacity:1;transform:scale(1.05)}}
+@keyframes lift{from{transform:translateY(.21em);opacity:0;filter:blur(5px)}}
+@keyframes unveil{to{opacity:0;transform:scale(1.05);visibility:hidden}}
+@keyframes glide{from{transform:translateX(-100%);opacity:0}42%{opacity:.97}to{transform:translateX(390%);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.on #opening,.on #glint{display:none}}

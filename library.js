@@ -1,4 +1,5 @@
 import catalog from './catalog.json';
+import {editionPath} from './editions.mjs';
 import {createScene} from './scene.js';
 
 // Use a pinned copy for previews and permanent release links for downloads.
@@ -14,6 +15,7 @@ const viewer=by('viewer'),body=by('body'),results=by('results');
 const base=new URL(location.href);base.hash='';base.search='';
 const groupTag=name=>name?'#collection/'+name.toLowerCase():'#library';
 const fileTag=item=>'#file/'+item.id;
+const sharePath=item=>editionPath(item)||fileTag(item);
 const files=n=>n+' file'+(n===1?'':'s');
 let filtered=[],selected=null,job,blobURL='',timer;
 function bytes(n){
@@ -48,7 +50,7 @@ function download(item){
   return a;
 }
 async function copy(tag){
-  const url=base.href+tag;
+  const url=new URL(tag,base).href;
   try{
     await navigator.clipboard.writeText(url);
     const toast=by('toast');
@@ -86,9 +88,9 @@ function render(){
     tile.style.setProperty('--tone',colors[names.indexOf(item.category)]);tile.append(icon(glyph));
     text.append(el('h3',null,item.title),el('p',null,item.note));tag.append(el('b',null,kind),bytes(item.bytes));
     const open=label(el('a','mini'),action+' '+item.title);
-    open.href=fileTag(item);open.append(el('span',null,action));
+    open.href=sharePath(item);open.append(el('span',null,action));
     const link=label(el('button','mini'),'Copy link to '+item.title);
-    link.append(icon('link'));link.onclick=()=>copy(fileTag(item));
+    link.append(icon('link'));link.onclick=()=>copy(sharePath(item));
     actions.append(open,link,download(item));
     row.append(tile,text,tag,actions);rows.append(row);
   }
@@ -128,7 +130,7 @@ async function present(item){
   const position=filtered.indexOf(item);
   by('place').textContent=(position+1)+' / '+filtered.length;
   by('mediaTitle').textContent=item.title;
-  by('save').href=downloadURL(item);by('copy').onclick=()=>copy(fileTag(item));
+  by('save').href=downloadURL(item);by('copy').onclick=()=>copy(sharePath(item));
   if(!viewer.open)viewer.showModal();
   const kind=type(item)[0];job=new AbortController();const signal=job.signal;
   if(['App','Archive'].includes(kind))return details(item);

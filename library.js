@@ -1,5 +1,6 @@
 import catalog from './catalog.json';
 import {editionPath} from './editions.mjs';
+import {watchPath} from './video-path.mjs';
 import {createScene} from './scene.js';
 
 // Use a pinned copy for previews and permanent release links for downloads.
@@ -90,7 +91,7 @@ function render(){
     const open=label(el('a','mini'),action+' '+item.title);
     open.href=sharePath(item);open.append(el('span',null,action));
     const link=label(el('button','mini'),'Copy link to '+item.title);
-    link.append(icon('link'));link.onclick=()=>copy(sharePath(item));
+    link.append(icon('link'));link.onclick=()=>copy(watchPath(item)||sharePath(item));
     actions.append(open,link,download(item));
     row.append(tile,text,tag,actions);rows.append(row);
   }
@@ -130,7 +131,7 @@ async function present(item){
   const position=filtered.indexOf(item);
   by('place').textContent=(position+1)+' / '+filtered.length;
   by('mediaTitle').textContent=item.title;
-  by('save').href=downloadURL(item);by('copy').onclick=()=>copy(sharePath(item));
+  by('save').href=downloadURL(item);by('copy').onclick=()=>copy(watchPath(item)||sharePath(item));
   if(!viewer.open)viewer.showModal();
   const kind=type(item)[0];job=new AbortController();const signal=job.signal;
   if(['App','Archive'].includes(kind))return details(item);

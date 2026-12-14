@@ -1,0 +1,42 @@
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument.woff2) format('woff2');font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark;background:#060a13;color:#f3f6ff;font:500 16px/1.45 Manrope,Arial,sans-serif}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 32% 15%,#1f456047,transparent 58%),radial-gradient(ellipse at 80% 95%,#35376344,transparent 60%)}
+h1,h2,p{margin:0}
+h1{font:italic 400 clamp(2rem,5vh,3.5rem)/1.05 Instrument,Georgia,serif;letter-spacing:-.025em}
+p,small{color:#b8c8dc;font-size:.9rem}
+svg{width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+button,a{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:9px;color:inherit;background:#172438;border:1px solid #c8eaff28;border-radius:32px;text-decoration:none;cursor:pointer;min-height:46px;padding:0 20px;transition:background-color .2s,transform .2s}
+button:hover,a:hover{background:#26364f}
+button:focus-visible,a:focus-visible{outline:3px solid #8ee6ff;outline-offset:3px}
+button:active,a:active{transform:scale(.975)}
+.watch{display:grid;place-items:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+.watch main{width:100%;display:flex;align-items:center;flex-direction:column;gap:clamp(14px,2.1vh,24px);text-align:center}
+header p{margin-top:6px;letter-spacing:.015em}
+header p span{padding:0 5px;color:#86dcf9}
+.screen{display:grid;position:relative;place-items:center;overflow:hidden;border-radius:18px;box-shadow:0 12px 64px #0007;outline:1px solid #c0e4ff25;background:#010206;max-width:100%}
+video{display:block;width:auto;height:auto;max-width:100%;max-height:max(220px,calc(100vh - 216px));max-height:max(220px,calc(100dvh - 216px));object-fit:contain}
+.portrait video{width:min(100vw - 28px,calc((100dvh - 216px) * .5625));min-width:min(220px,100vw - 28px);aspect-ratio:9 / 16}
+.landscape video{max-width:min(1260px,100vw - 28px)}
+video:fullscreen{max-width:100%;max-height:100%;height:100%;width:100%;border-radius:0}
+.start{position:absolute;width:70px;height:70px;min-height:0;border-radius:50%;background:#08172793;backdrop-filter:blur(15px);border:1px solid #f2faffad;padding:0;box-shadow:0 2px 18px #030b1333}
+.start:after{content:'';position:absolute;inset:-7px;border:1px solid #ffffff69;border-radius:50%;pointer-events:none}
+.start svg{height:28px;width:28px;fill:white;margin-left:3px}
+.error{position:absolute;max-width:300px;padding:18px;color:white;background:#101827}
+footer{display:flex;gap:10px;align-items:center;justify-content:center;font-size:.9rem;flex-wrap:wrap}
+footer a{background:#a0eeff;color:#051625;font-weight:700}
+footer a:hover{background:#daf7ff}
+footer small{font-size:.76rem;color:#1a4658;font-weight:600}
+.list main{width:min(92vw,800px);margin:auto;padding:70px 0}
+.list h1{font-size:clamp(3.5rem,9vw,6.5rem)}
+.list h2{font-size:1.35rem;letter-spacing:-.04em;margin:45px 0 12px;color:#b4ecff}
+.list a{padding:18px 6px;display:flex;justify-content:flex-start;border-radius:0;background:none;border:none;border-top:1px solid #a2c8e830;gap:16px}
+.list a:hover{color:#b4ecff}.list small{margin-left:auto;text-align:right;flex:none}
+@media(max-width:425px){footer{font-size:.86rem;gap:8px}footer a,footer button{padding:0 12px;gap:6px}.list a{font-size:.91rem;gap:9px}.list small{font-size:.75rem}}
+@media(max-width:360px){footer small{display:none}}
+@media(orientation:landscape) and (max-height:520px){.watch{padding:0}.watch main{gap:0}.watch header,.watch footer{display:none}video{max-height:100dvh!important;max-width:100vw!important}.portrait video{height:100dvh;width:auto}.screen{border-radius:0}}
+@media(prefers-reduced-motion:no-preference){.watch main{animation:arrive .55s cubic-bezier(.2,.7,.2,1) both}.start:after{animation:ring 2.8s ease-out 2}}
+@keyframes arrive{from{opacity:0;transform:translateY(10px)}}
+@keyframes ring{from{transform:scale(.84);opacity:.9}to{transform:scale(1.27);opacity:0}}

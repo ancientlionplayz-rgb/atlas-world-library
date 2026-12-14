@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build-editions.mjs && esbuild library.js --bundle --format=iife --minify --target=es2020 --legal-comments=inline --outfile=atlas.js"
+    "build": "node build-editions.mjs && node build-videos.mjs && esbuild library.js --bundle --format=iife --minify --target=es2020 --legal-comments=inline --outfile=atlas.js"
   },
   "dependencies": {
     "three": "0.187.0"

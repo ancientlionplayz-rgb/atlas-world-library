@@ -1,4 +1,5 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {routes} from './editions.mjs';
 const catalog=JSON.parse(readFileSync(new URL('catalog.json',import.meta.url)));
 const rev=readFileSync(new URL('library.js',import.meta.url),'utf8').match(/const revision='([a-f0-9]{40})'/)[1];
@@ -8,7 +9,8 @@ const palettes={
  'birthday-in-the-stars':['#07142b','#ecd6a0'],'wildflower':['#112824','#fff1c1'],'starlight':['#0c1031','#aabdfc'],
  'open-sky':['#0b2742','#ace9ff'],'iris':['#1c0d17','#f5ce8a'],'cherry':['#350819','#ffabb8'],
  'portraits':['#201815','#fee4ba'],'for-you':['#061344','#cde4ff'],'love-note':['#1e1137','#ffd9de'],
- 'friendship':['#092343','#ffe475'],'friendship-3d':['#113650','#a5edff'],'friendship-classic':['#263747','#ffdfa3']
+ 'friendship':['#092343','#ffe475'],'friendship-3d':['#113650','#a5edff'],'friendship-classic':['#263747','#ffdfa3'],
+ 'dayraft':['#faf9f6','#e95c2c']
 };
 const names={'friendship':'The Four of Us','friendship-3d':'The Short Trip','friendship-classic':'The First Trip'};
 let total=0;
@@ -21,6 +23,25 @@ for(const item of catalog.filter(s=>s.mime==='text/html')){
  const date=slug.endsWith('-countdown')?' · Countdown':'';
  const dir=new URL(slug+'/',import.meta.url);
  mkdirSync(dir,{recursive:true});
+ urls.push(item.title.replace(' · Instant preview',' · Opens now')+'\nhttps://ancientlionplayz-rgb.github.io/atlas-world-library/'+slug+'/');
+ // Only this reviewed, self-contained app needs top-level storage and exports.
+ // A checkout without the staging cache must already contain the identical file.
+ if(item.id==='dayraft-studio'){
+   if(slug!=='dayraft'||item.name!=='dayraft-studio.html')throw Error('Invalid Dayraft route');
+   const target=new URL('index.html',dir);
+   let data,staged=true;
+   try{data=readFileSync(new URL('../cache/public-files/dayraft-studio.html',import.meta.url))}
+   catch(error){
+     if(error.code!=='ENOENT')throw error;
+     staged=false;
+     data=readFileSync(target);
+   }
+   if(!data.length||data.length!==item.bytes||createHash('sha256').update(data).digest('hex')!==item.digest)
+     throw Error('Dayraft does not match the reviewed catalog');
+   if(staged)writeFileSync(target,data);
+   total++;
+   continue;
+ }
  const doc='<!doctype html>\n<html lang="en">\n<head>\n'+
  '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'+
  '<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow">\n'+
@@ -38,7 +59,6 @@ for(const item of catalog.filter(s=>s.mime==='text/html')){
  '<iframe hidden title="'+title+date+'" sandbox="allow-scripts" allow="fullscreen" allowfullscreen></iframe>\n'+
  '<div id="glint" aria-hidden="true"></div></body></html>\n';
  writeFileSync(new URL('index.html',dir),doc);total++;
- urls.push(item.title.replace(' · Instant preview',' · Opens now')+'\nhttps://ancientlionplayz-rgb.github.io/atlas-world-library/'+slug+'/');
 }
 writeFileSync(new URL('website-links.txt',import.meta.url),urls.join('\n\n')+'\n');
 console.log('Generated',total,'direct website addresses.');

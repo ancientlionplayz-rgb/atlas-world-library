@@ -5,7 +5,7 @@ import {createScene} from './scene.js';
 
 // Use a pinned copy for previews and permanent release links for downloads.
 const repo='ancientlionplayz-rgb/atlas-world-library';
-const revision='51ef78075eb7f990e23e46a318aaf6ed77f2d429';
+const revision='5aee7ada0c7a049972b06a8ef4b5ca61fb8c580c';
 const downloadURL=item=>'https://github.com/'+repo+'/releases/download/editions-1/'+encodeURIComponent(item.name);
 const previewURL=item=>'https://raw.githubusercontent.com/'+repo+'/'+revision+'/'+encodeURIComponent(item.id)+'.bin';
 const by=id=>document.getElementById(id);

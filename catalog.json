@@ -558,5 +558,15 @@
     "mime": "application/gzip",
     "bytes": 4795351,
     "digest": "ff540832ded0cfe919764d24a3d88f3e2a05f23303f876423e4f893841e90728"
+  },
+  {
+    "id": "dayraft-studio",
+    "title": "Dayraft Studio",
+    "category": "Studio",
+    "note": "A maker workspace for Etsy listings, YouTube Shorts, client briefs and four drafting agents. Includes market research and a 14-day launch plan.",
+    "name": "dayraft-studio.html",
+    "mime": "text/html",
+    "bytes": 759457,
+    "digest": "cd33cd16934dd366ab86b67d387f472984c564758603889c5289cb66740f3ee1"
   }
 ]

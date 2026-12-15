@@ -18,6 +18,7 @@ export const routes = {
   'love-note-website':'love-note',
   'friendship-full-trip':'friendship',
   'friendship-short-3d-edition':'friendship-3d',
-  'friendship-classic':'friendship-classic'
+  'friendship-classic':'friendship-classic',
+  'dayraft-studio':'dayraft'
 };
 export const editionPath = item => routes[item.id] ? routes[item.id]+'/' : '';

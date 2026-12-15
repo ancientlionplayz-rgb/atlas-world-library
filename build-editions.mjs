@@ -10,6 +10,7 @@ const palettes={
  'open-sky':['#0b2742','#ace9ff'],'iris':['#1c0d17','#f5ce8a'],'cherry':['#350819','#ffabb8'],
  'portraits':['#201815','#fee4ba'],'for-you':['#061344','#cde4ff'],'love-note':['#1e1137','#ffd9de'],
  'friendship':['#092343','#ffe475'],'friendship-3d':['#113650','#a5edff'],'friendship-classic':['#263747','#ffdfa3'],
+ 'dayraft-classic':['#faf9f6','#e95c2c'],
  'dayraft':['#faf9f6','#e95c2c']
 };
 const names={'friendship':'The Four of Us','friendship-3d':'The Short Trip','friendship-classic':'The First Trip'};
@@ -26,11 +27,11 @@ for(const item of catalog.filter(s=>s.mime==='text/html')){
  urls.push(item.title.replace(' · Instant preview',' · Opens now')+'\nhttps://ancientlionplayz-rgb.github.io/atlas-world-library/'+slug+'/');
  // Only this reviewed, self-contained app needs top-level storage and exports.
  // A checkout without the staging cache must already contain the identical file.
- if(item.id==='dayraft-studio'){
-   if(slug!=='dayraft'||item.name!=='dayraft-studio.html')throw Error('Invalid Dayraft route');
+ if(item.id==='dayraft-studio'||item.id==='dayraft-video-studio'){
+   if(slug!==(item.id==='dayraft-studio'?'dayraft-classic':'dayraft')||item.name!==item.id+'.html')throw Error('Invalid Dayraft route');
    const target=new URL('index.html',dir);
    let data,staged=true;
-   try{data=readFileSync(new URL('../cache/public-files/dayraft-studio.html',import.meta.url))}
+   try{data=readFileSync(new URL('../cache/public-files/'+item.name,import.meta.url))}
    catch(error){
      if(error.code!=='ENOENT')throw error;
      staged=false;

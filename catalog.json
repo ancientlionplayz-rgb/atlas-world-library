@@ -568,5 +568,25 @@
     "mime": "text/html",
     "bytes": 759457,
     "digest": "cd33cd16934dd366ab86b67d387f472984c564758603889c5289cb66740f3ee1"
+  },
+  {
+    "id": "dayraft-video-studio",
+    "title": "Dayraft Video Studio",
+    "category": "Studio",
+    "note": "Compare seven side businesses, manage a paid editing pilot, price Etsy and Printify products, and render vertical videos with optional local narration.",
+    "name": "dayraft-video-studio.html",
+    "mime": "text/html",
+    "bytes": 1290415,
+    "digest": "2a5222ad2370c10f2a70b17f79067f7b614dc5cca3cd190e4ab52b5048cb6f20"
+  },
+  {
+    "id": "dayraft-ceramic-short",
+    "title": "Dayraft · Ceramic Short",
+    "category": "Studio",
+    "note": "30 seconds · 1080 × 1920 · An original 3D demonstration with a fictional stoneware mug, synthetic narration and an original score.",
+    "name": "dayraft-ceramic-short.mp4",
+    "mime": "video/mp4",
+    "bytes": 28290495,
+    "digest": "8a71b4bdfbc2a1ef7a0330271f5b5ae5add7d23ce429ca2efa5a78625528f617"
   }
 ]

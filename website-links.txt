@@ -56,4 +56,7 @@ Friendship · Classic
 https://ancientlionplayz-rgb.github.io/atlas-world-library/friendship-classic/
 
 Dayraft Studio
+https://ancientlionplayz-rgb.github.io/atlas-world-library/dayraft-classic/
+
+Dayraft Video Studio
 https://ancientlionplayz-rgb.github.io/atlas-world-library/dayraft/

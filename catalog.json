@@ -598,5 +598,15 @@
     "mime": "text/html",
     "bytes": 2568553,
     "digest": "3ed58874a2864aed61f8ac756a4af7aa26150336b3752fe23c70d8f5db782d2e"
+  },
+  {
+    "id": "dayraft-motion-study",
+    "title": "Dayraft · Motion Study",
+    "category": "Studio",
+    "note": "30 seconds · 1080 × 1920 · A fictional morning coffee scene. Five locally generated 480 × 832 clips, color grading, a detail crop, synthetic narration and an original piano score.",
+    "name": "dayraft-motion-study.mp4",
+    "mime": "video/mp4",
+    "bytes": 28262029,
+    "digest": "a4e3d5cc1d593418837344cfa31502eec71427237de6f67707c341a67eaa0257"
   }
 ]

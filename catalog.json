@@ -588,5 +588,15 @@
     "mime": "video/mp4",
     "bytes": 28290495,
     "digest": "8a71b4bdfbc2a1ef7a0330271f5b5ae5add7d23ce429ca2efa5a78625528f617"
+  },
+  {
+    "id": "dayraft-ai-studio",
+    "title": "Dayraft AI Studio",
+    "category": "Studio",
+    "note": "Direct a five-scene film, compare a generated image with its animated clip and edit a vertical video. New AI visuals run on the private desktop app.",
+    "name": "dayraft-ai-studio.html",
+    "mime": "text/html",
+    "bytes": 2568553,
+    "digest": "3ed58874a2864aed61f8ac756a4af7aa26150336b3752fe23c70d8f5db782d2e"
   }
 ]

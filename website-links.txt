@@ -59,4 +59,7 @@ Dayraft Studio
 https://ancientlionplayz-rgb.github.io/atlas-world-library/dayraft-classic/
 
 Dayraft Video Studio
+https://ancientlionplayz-rgb.github.io/atlas-world-library/dayraft-video/
+
+Dayraft AI Studio
 https://ancientlionplayz-rgb.github.io/atlas-world-library/dayraft/

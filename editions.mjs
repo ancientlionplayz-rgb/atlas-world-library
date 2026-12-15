@@ -20,6 +20,7 @@ export const routes = {
   'friendship-short-3d-edition':'friendship-3d',
   'friendship-classic':'friendship-classic',
   'dayraft-studio':'dayraft-classic',
-  'dayraft-video-studio':'dayraft'
+  'dayraft-video-studio':'dayraft-video',
+  'dayraft-ai-studio':'dayraft'
 };
 export const editionPath = item => routes[item.id] ? routes[item.id]+'/' : '';
